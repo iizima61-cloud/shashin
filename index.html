@@ -141,6 +141,22 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 .entry .self:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .entry .or{margin:10px 0 0;font-size:15px;color:var(--ink);text-align:center}
 .small{font-size:14px;color:var(--sub);margin:10px 0 0}
+.trust{margin:0 0 14px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--brand);border-radius:10px;display:grid;gap:8px}
+.trust p{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
+.trust-who{font-weight:700}
+.trust-who a{color:var(--brand)}
+.trust-lic{font-size:14px!important}
+.trust-area b{color:var(--brand)}
+.mock{margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}
+.mock-tag{display:inline-block;border:1px solid var(--sub);border-radius:4px;padding:0 8px;font-size:12px;font-weight:700;color:var(--sub)}
+.mock-cap{margin:6px 0 0;font-size:14px;color:var(--sub);line-height:1.6}
+.mock-card{margin-top:8px;padding:12px;border-radius:10px;background:var(--l2-soft);filter:grayscale(.35)}
+.mock-gauge{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px}
+.mock-gauge i{height:8px;border-radius:3px;background:var(--line)}
+.mock-gauge i.on{background:var(--l2)}
+.mock-h{margin:0;font-size:17px;font-weight:900;color:var(--l2);line-height:1.4}
+.mock-item{margin-top:8px;padding:8px 10px;background:var(--surface);border-left:5px solid var(--l2);border-radius:6px;font-size:14px;line-height:1.6}
+.mock-item b{display:block}
 .calm{background:var(--surface);border-radius:14px;padding:18px;margin-top:18px;border:1px solid var(--line)}
 .calm p{margin:0}
 
@@ -156,9 +172,12 @@ footer a{color:var(--brand)}
 
 <header>
   <h1>写真でわかる<br>外壁・防水診断</h1>
-  <p class="lead">外壁・屋根から、ベランダ・屋上の防水まで。気になる所をスマホで撮るだけで、防水専門店の目線で今の状態の目安がわかります。写真から分かる範囲での簡易チェックです。</p>
-  <p style="margin:-6px 0 14px;font-size:15px;color:var(--ink)">※地上から安全に撮れる範囲だけで大丈夫です（高い場所・屋根などは無理に撮らないでください）。</p>
-  <p class="credit">職人歴30年以上の防水職人が監修</p>
+  <p class="lead">外壁・屋根から、ベランダ・屋上の防水まで。気になる所をスマホで撮るだけで、防水専門店の目線で今の状態の目安がわかります。</p>
+  <div class="trust">
+    <p class="trust-who"><a href="https://iizimabousui.com/" target="_blank" rel="noopener">飯島防水株式会社（長野市）</a><br>職人歴30年以上の代表が監修</p>
+    <p class="trust-lic">長野県知事許可（般-7）第26237号<br>防水工事業</p>
+    <p class="trust-area">📍 対応エリア：<b>長野市周辺</b><br>現地確認は無料・他の地域もご相談ください</p>
+  </div>
   <ul class="promise">
     <li>無料</li><li>連絡先の入力なし</li><li>営業電話なし</li><li>写真は保存しません</li>
   </ul>
@@ -167,9 +186,18 @@ footer a{color:var(--brand)}
     <p class="or">または</p>
     <button type="button" class="self" id="selfCheck">自分でチェックする（約1分）<span class="s">写真と質問で、今の状態の目安がわかります</span></button>
   </div>
+  <div class="mock" aria-label="結果の見本">
+    <span class="mock-tag">結果の見本</span>
+    <p class="mock-cap">診断すると、こんな形で結果が出ます</p>
+    <div class="mock-card">
+      <div class="mock-gauge" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
+      <p class="mock-h">一度、専門家に見てもらうと安心です</p>
+      <div class="mock-item"><b>防水層：塗る防水</b>表面の色あせが見られます。この段階なら表面の塗り替えだけで済み、費用を一番抑えられる時期です。</div>
+    </div>
+    <p class="mock-cap">結果は3段階：「心配ありません」／「一度見てもらうと安心」／「早めにご相談ください」</p>
+  </div>
   <p style="margin:12px 0 4px;font-size:14px;font-weight:700">チェックできる場所 <span style="font-weight:400;color:var(--sub)">（気になる場所だけでOK）</span></p>
   <p style="margin:0;font-size:15px">外壁・シーリング・屋根・ベランダ・屋上の防水</p>
-  <div class="company"><a href="https://iizimabousui.com/" target="_blank" rel="noopener">飯島防水株式会社（長野市）</a></div>
 </header>
 
 <div id="form">
@@ -191,15 +219,8 @@ footer a{color:var(--brand)}
   <div class="safety" role="note"><b>⚠️ 安全のためのお願い（無理な撮影はしないでください）</b>
     <p>屋根や2階の外壁など、<b>高い場所や危険な場所の写真は無理に撮らないでください。</b>脚立に登ったり身を乗り出したりすると大変危険です。</p>
     <p><b>地上からスマホのズームで撮れる範囲、または「写真なし（下の質問に答えるだけ）」でも診断できます。</b></p></div>
-  <p class="roofwarn" id="roofWarn" style="display:none">※屋根や2階部分は危険ですので、地上から見える範囲だけ撮影するか、写真はスキップして質問にお答えください。</p>
-  <p class="hint">最大4枚。1枚だけでも診断できます。<br><b style="color:var(--ink)">※今すぐ写真が撮れない場合は、写真を入れずに下の質問に答えるだけでも診断できます。</b></p>
+  <p class="hint">最大4枚。1枚だけでも診断できます。</p>
   <div class="slots" id="slots"></div>
-  <div class="sample" aria-label="結果の見本">
-    <span class="sample-tag">見本</span>
-    <p>診断すると、こんな形で結果が出ます</p>
-    <p>結果は3段階：「今のところ心配ありません」／「一度、専門家に見てもらうと安心です」／「早めに専門家へご相談ください」</p>
-    <p>例）防水層：塗る防水 — 色あせが確認されました</p>
-  </div>
 </section>
 
 <section class="step">
@@ -514,7 +535,7 @@ function updateAreaVisibility(){
   document.getElementById("qHint").style.display = picked ? "none" : "";
   document.getElementById("qHint2").style.display = picked ? "" : "none";
 }
-document.querySelectorAll('input[name="area"]').forEach(r=>r.addEventListener("change", ()=>{ updateAreaVisibility(); renderSlots(); const a = rawArea(); document.getElementById("roofWarn").style.display = (a === "外壁・屋根" || a === "両方") ? "" : "none"; }));
+document.querySelectorAll('input[name="area"]').forEach(r=>r.addEventListener("change", ()=>{ updateAreaVisibility(); renderSlots(); const a = rawArea();  }));
 updateAreaVisibility();
 // 隠れている質問（表示されていない質問）は、選択済みでも送信せず「未回答」として送る。
 function getAnswer(name, visible){
@@ -698,7 +719,7 @@ function showResult(data, answers, noPhoto){
   html += `<div class="verdict l${overall}"><div class="gauge" aria-hidden="true"><i></i><i></i><i></i></div>
     <h2>${LEVEL_NAME[overall]}</h2>
     <p class="sub">${noPhoto ? (findings.length ? "ご回答から分かる範囲の目安です。" : "ご回答からは、急ぎの心配は見つかりませんでした。") : (findings.length ? "写真から確認できた箇所ごとの結果です。" : "写真からは、目立つ劣化は確認できませんでした。気になる変化があれば、またチェックしてみてください。")}${overall<3 ? "<br><b>今すぐ工事が必要とは限りません。</b>" : ""}</p></div>
-    <div class="local">写真だけでは見えにくい下地の傷みや雨漏りの原因も、<b>長野市・千曲市周辺であれば代表の飯島が無料で現地確認いたします（しつこい営業はしません）。</b></div><!--TOPCONTACT-->`;
+    <div class="local">写真だけでは見えにくい下地の傷みや雨漏りの原因も、<b>長野市周辺であれば代表の飯島が無料で現地確認いたします（しつこい営業はしません）。</b>その他の地域もご相談ください。</div><!--TOPCONTACT-->`;
   if(noPhoto) html = `<p class="nophoto">📝 写真なし・ご回答だけからの目安です。地上から安全に撮れる写真があれば、追加するとより詳しく確認できます。</p>` + html;
 
   findings.forEach(f=>{
@@ -769,7 +790,7 @@ function showResult(data, answers, noPhoto){
   document.getElementById("again").addEventListener("click", ()=>{
     files.forEach((f,i)=>{ if(f) URL.revokeObjectURL(f.url); files[i]=null; });
     document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
-    renderSlots(); updateGo(); updateAreaVisibility(); document.getElementById("roofWarn").style.display = "none";
+    renderSlots(); updateGo(); updateAreaVisibility();
     res.style.display = "none"; res.innerHTML = "";
     document.getElementById("form").style.display = "block";
     window.scrollTo({top:0, behavior:"smooth"});
